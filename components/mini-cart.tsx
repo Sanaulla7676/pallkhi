@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { assetPath } from "@/lib/asset-path"
 import { motion, AnimatePresence } from "framer-motion"
 import { X, Minus, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -80,7 +81,7 @@ export function MiniCart({ isOpen, onClose }: MiniCartProps) {
                   >
                     <div className="w-24 h-30 bg-muted flex-shrink-0 relative">
                       <Image
-                        src={item.image || "/placeholder.svg"}
+                        src={assetPath(item.image || "/placeholder.svg")}
                         alt={item.name}
                         fill
                         sizes="96px"
