@@ -4,6 +4,7 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import Image from "next/image"
+import { assetPath } from "@/lib/asset-path"
 import { Navigation } from "@/components/navigation"
 import { PremiumFooter } from "@/components/premium-footer"
 import { products, categories } from "@/lib/products"
@@ -22,7 +23,7 @@ export default function ShopPage() {
       <section className="relative h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/shop-hero-luxury-fashion-collection.jpg"
+            src={assetPath("/shop-hero-luxury-fashion-collection.jpg")}
             alt="Shop collection"
             fill
             sizes="100vw"
@@ -92,7 +93,7 @@ export default function ShopPage() {
                   <Link href={`/product/${product.id}`} className="group block">
                     <div className="relative aspect-[3/4] overflow-hidden bg-muted mb-4">
                       <Image
-                        src={product.image || "/placeholder.svg"}
+                        src={assetPath(product.image || "/placeholder.svg")}
                         alt={product.name}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
@@ -100,7 +101,7 @@ export default function ShopPage() {
                         className="object-cover transition-all duration-700 group-hover:scale-105 group-hover:opacity-0"
                       />
                       <Image
-                        src={product.hoverImage || "/placeholder.svg"}
+                        src={assetPath(product.hoverImage || "/placeholder.svg")}
                         alt={`${product.name} alternate view`}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
