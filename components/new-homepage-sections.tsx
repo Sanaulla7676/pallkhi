@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { assetPath } from "@/lib/asset-path"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import {
@@ -269,7 +270,7 @@ export function BeauticianCourseRoadmap() {
         </div>
         <div className="mb-9 overflow-hidden border border-border bg-secondary">
           <Image
-            src="/royal-beauty-training.png"
+            src={assetPath("/royal-beauty-training.png")}
             alt="Professional beautician trainer guiding students during practical academy training"
             width={1672}
             height={941}
