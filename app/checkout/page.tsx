@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { assetPath } from "@/lib/asset-path"
 import { motion } from "framer-motion"
 import { ChevronLeft, Lock } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -268,7 +269,7 @@ export default function CheckoutPage() {
                   >
                     <div className="w-20 h-24 bg-muted flex-shrink-0 relative">
                       <Image
-                        src={item.image || "/placeholder.svg"}
+                        src={assetPath(item.image || "/placeholder.svg")}
                         alt={item.name}
                         fill
                         sizes="80px"
