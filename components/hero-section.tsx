@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
+import { assetPath } from "@/lib/asset-path"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
@@ -26,7 +27,7 @@ export function HeroSection() {
         {/* Royal Beauty hero image */}
         <div className="absolute inset-0">
           <Image
-            src="/royal-beauty-hero.png"
+            src={assetPath("/royal-beauty-hero.png")}
             alt="Royal Beauty salon and beautician training"
             fill
             priority
