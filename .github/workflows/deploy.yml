@@ -41,11 +41,6 @@ jobs:
         id: configure-pages
         uses: actions/configure-pages@v5
 
-      - name: Switch Pages publishing source to Actions
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method PUT /repos/${GITHUB_REPOSITORY}/pages -f build_type=workflow
-
       - name: Build static site
         run: pnpm run build
         env:
