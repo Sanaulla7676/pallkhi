@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
+import { assetPath } from "@/lib/asset-path"
 import { motion } from "framer-motion"
 import Link from "next/link"
 
@@ -38,7 +39,7 @@ export function ProductCard({ name, image, hoverImage, category, index }: Produc
         <div className="relative aspect-[3/4] overflow-hidden bg-muted mb-4">
           {/* Salon service images use the existing hover transition */}
           <Image
-            src={image || "/placeholder.svg"}
+            src={assetPath(image || "/placeholder.svg")}
             alt={name}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -48,7 +49,7 @@ export function ProductCard({ name, image, hoverImage, category, index }: Produc
             }`}
           />
           <Image
-            src={hoverImage || "/placeholder.svg"}
+            src={assetPath(hoverImage || "/placeholder.svg")}
             alt={name}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
