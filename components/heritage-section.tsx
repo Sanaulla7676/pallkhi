@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { assetPath } from "@/lib/asset-path"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef } from "react"
 
@@ -18,7 +19,7 @@ export function HeritageSection() {
       {/* Royal Beauty about-section background; existing parallax effect preserved */}
       <motion.div style={{ y }} className="absolute inset-0 -top-20 -bottom-20">
         <Image
-          src="/royal-beauty-about.jpg"
+          src={assetPath("/royal-beauty-about.jpg")}
           alt="Success graphic representing achievement"
           fill
           sizes="100vw"
