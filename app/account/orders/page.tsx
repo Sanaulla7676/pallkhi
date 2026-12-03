@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { assetPath } from "@/lib/asset-path"
 import { motion, AnimatePresence } from "framer-motion"
 import { ChevronDown, Package, Truck, CheckCircle } from "lucide-react"
 import { Navigation } from "@/components/navigation"
@@ -196,7 +197,7 @@ export default function OrdersPage() {
                                   <Link key={item.id} href={`/product/${item.id}`} className="flex gap-4 group">
                                     <div className="w-16 h-20 bg-muted flex-shrink-0 relative overflow-hidden">
                                       <Image
-                                        src={item.image || "/placeholder.svg"}
+                                        src={assetPath(item.image || "/placeholder.svg")}
                                         alt={item.name}
                                         fill
                                         sizes="64px"
