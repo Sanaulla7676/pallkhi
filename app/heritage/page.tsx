@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { assetPath } from "@/lib/asset-path"
 import { motion } from "framer-motion"
 import { Navigation } from "@/components/navigation"
 import { PremiumFooter } from "@/components/premium-footer"
@@ -91,7 +92,7 @@ export default function HeritagePage() {
       <section className="relative h-[70vh] lg:h-[80vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/florence-italy-aerial-view-luxury-historic.jpg"
+            src={assetPath("/florence-italy-aerial-view-luxury-historic.jpg")}
             alt="Florence, Italy"
             fill
             priority
@@ -221,7 +222,7 @@ export default function HeritagePage() {
               >
                 <div className="aspect-[5/6] overflow-hidden mb-6 relative">
                   <Image
-                    src={value.image || "/placeholder.svg"}
+                    src={assetPath(value.image || "/placeholder.svg")}
                     alt={value.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -262,7 +263,7 @@ export default function HeritagePage() {
               >
                 <div className="aspect-[4/5] overflow-hidden mb-6 grayscale hover:grayscale-0 transition-all duration-700 relative">
                   <Image
-                    src={person.image || "/placeholder.svg"}
+                    src={assetPath(person.image || "/placeholder.svg")}
                     alt={person.name}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
